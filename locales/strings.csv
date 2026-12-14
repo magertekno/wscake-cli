@@ -1,0 +1,441 @@
+id,en,zh,ja
+"""{}"" tidak ada di daftar chat.","""{}"" isn't in your chat list.",聊天列表中没有“{}”。,「{}」はチャット一覧にありません。
+"""{}"" tidak ada. Yang mirip: {}","There is no ""{}"". Similar: {}",没有“{}”。相近的有：{},「{}」はありません。似た名前: {}
++{} tidak terdaftar di WhatsApp,+{} isn't on WhatsApp,+{} 未注册 WhatsApp,+{} は WhatsApp に登録されていません
+24 jam,24 hours,24 小时,24時間
+Acara,Event,活动,イベント
+accounts.toml tidak bisa dibaca,accounts.toml can't be read,无法读取 accounts.toml,accounts.toml を読み込めません
+accounts.toml tidak bisa dibuka,accounts.toml can't be opened,无法打开 accounts.toml,accounts.toml を開けません
+"Ada beberapa ""{}"". Pakai alamatnya: {}","There are several ""{}"". Use the address: {}",有多个“{}”。请使用地址：{},「{}」は複数あります。アドレスで指定してください: {}
+admin,admin,管理员,管理者
+Agu,Aug,8月,8月
+Akun,Accounts,账号,アカウント
+akun,accounts,账号,アカウント
+AKUN,ACCOUNT,账号,アカウント
+"Akun ""{}"" tidak ada. Lihat wscake --status.","There is no account ""{}"". See wscake --status.",没有账号“{}”。请查看 wscake --status。,アカウント「{}」はありません。wscake --status で確認してください。
+Akun baru gagal dibuat: {},Couldn't create the new account: {},无法创建新账号：{},新しいアカウントを作成できませんでした: {}
+Akun dibatasi sementara selama {} menit: {},Account temporarily restricted for {} minutes: {},账号被临时限制 {} 分钟：{},アカウントが {} 分間制限されています: {}
+Akun dihapus saat terputus. Cek juga Perangkat tertaut di HP-mu.,Account removed while offline. Check Linked devices on your phone too.,账号在离线时被删除。请在手机的“已关联的设备”中再确认一下。,オフラインのままアカウントを削除しました。スマホの「リンク済みデバイス」も確認してください。
+Akun ini belum tertaut.,This account isn't linked.,此账号尚未关联。,このアカウントはリンクされていません。
+Akun ini tidak bisa ditautkan dengan nomor. Pindai kode QR saja.,This account can't be linked with a number. Scan the QR code instead.,此账号无法用号码关联。请扫描二维码。,このアカウントは番号ではリンクできません。QR コードを読み取ってください。
+Akun {},Account {},账号 {},アカウント {}
+"akun: pindah, tambah, hapus","accounts: switch, add, remove",账号：切换、添加、删除,アカウント: 切替、追加、削除
+Alamat,Address,网址,URL
+Alamat harus diawali https://,The address must start with https://,网址必须以 https:// 开头,URL は https:// で始めてください
+alamat {} tidak valid: {},address {} is invalid: {},地址 {} 无效：{},アドレス {} は無効です: {}
+Animasi,Animations,动画,アニメーション
+Apr,Apr,4月,4月
+Arahkan kamera ke kode QR,Point the camera at the QR code,将相机对准二维码,カメラを QR コードに向ける
+Arsip,Archive,归档,保管
+arsip,archive,归档,アーカイブ
+Arsip gagal disinkronkan,Archiving wasn't synced,归档未能同步,アーカイブを同期できませんでした
+Arsip kosong.,The archive is empty.,归档为空。,アーカイブは空です。
+Arsip tidak terbaca: {},Archive can't be read: {},无法读取存档：{},履歴を読み込めません: {}
+Audio,Audio,音频,音声
+Baca pesan terakhir sebuah chat tanpa menandainya dibaca,Read the last messages of a chat without marking it read,阅读对话的最近消息，但不标记为已读,既読を付けずにチャットの最近のメッセージを読む
+Bahasa,Language,语言,言語
+BAHASA,LANGUAGE,语言,言語
+"Bahasa tampilan: id, en, zh, atau ja","Interface language: id, en, zh or ja",界面语言：id、en、zh 或 ja,表示言語: id、en、zh、ja
+Balas,Reply,回复,返信
+balas,reply,回复,返信
+"balas, reaksi, teruskan","reply, react, forward",回复、回应、转发,返信、リアクション、転送
+bantuan,help,帮助,ヘルプ
+Bantuan,Help,帮助,ヘルプ
+baris baru,new line,换行,改行
+baris baru (juga Alt+Enter),new line (also Alt+Enter),换行（也可用 Alt+Enter）,改行（Alt+Enter でも可）
+Baru,New,未读,未読
+baru sampai di server,only reached the server,仅到达服务器,サーバーに到達
+Batal,Cancel,取消,キャンセル
+batal,cancel,取消,キャンセル
+Belum ada akun. Buka wscake dulu untuk menautkannya.,No account yet. Open wscake first to link one.,还没有账号。请先打开 wscake 进行关联。,アカウントがありません。先に wscake を開いてリンクしてください。
+"Belum ada chat.
+Tekan N untuk memulai.","No chats yet.
+Press N to start one.","还没有对话。
+按 N 开始。","チャットはまだありません。
+N で始められます。"
+Belum ada grup.,No groups yet.,还没有群组。,グループはまだありません。
+Belum ada pesan di chat ini,No messages in this chat yet,此对话还没有消息,このチャットにはまだメッセージがありません
+"Belum ada pesan di sini.
+Mulai saja dari halo.","No messages here yet.
+Just say hello.","这里还没有消息。
+先打个招呼吧。","まだメッセージがありません。
+まずは挨拶から。"
+belum ada sesi,no session yet,还没有会话,セッションなし
+belum terkirim,not sent,未发送,未送信
+Belum tersambung.,Not connected.,尚未连接。,接続されていません。
+Belum tersambung. Pesan tetap di kotak ketik.,Not connected. Your text stays in the box.,尚未连接。文字会保留在输入框中。,接続されていません。入力内容はそのまま残ります。
+belum tertaut,not linked,未关联,未リンク
+BENTUK,FORMAT,格式,形式
+"Bentuk berkas: md, txt, csv, atau json","File format: md, txt, csv or json",文件格式：md、txt、csv 或 json,ファイル形式: md、txt、csv、json
+Beri reaksi,React,添加回应,リアクション
+berkas,file,文件,ファイル
+BERKAS,FILE,文件,ファイル
+Berkas demo tidak punya isi.,Demo files are empty.,演示文件没有内容。,デモのファイルには中身がありません。
+berkasnya lebih besar dari {},the file is larger than {},文件大于 {},ファイルが {} を超えています
+"Berlaku untuk pesan baru di chat ini, untuk semua pesertanya.","Applies to new messages in this chat, for everyone in it.",对此对话中的新消息生效，适用于所有成员。,このチャットの新しいメッセージに、全員に対して適用されます。
+Berlaku {} detik lagi,Valid for {} more seconds,{} 秒内有效,あと {} 秒有効
+Blokir,Block,屏蔽,ブロック
+Blokir tidak bisa diubah,Blocking couldn't be changed,无法更改屏蔽状态,ブロックを変更できませんでした
+Blokir {} dibuka,{} is unblocked,已取消屏蔽 {},{} のブロックを解除しました
+"Blokir {}? Kontak ini tidak bisa lagi mengirimimu pesan atau menelepon, dan tidak diberi tahu soal ini.","Block {}? This contact can no longer message or call you, and isn't told about it.",屏蔽 {}？对方将无法再给你发消息或打电话，也不会收到通知。,{} をブロックしますか？相手はメッセージの送信や通話ができなくなります。相手に通知はされません。
+Boleh kosong,Optional,可留空,省略可
+Boleh pilih berapa,Choices allowed,最多可选数量,選べる数
+buka,open,打开,開く
+Buka blokir,Unblock,取消屏蔽,ブロックを解除
+buka chat,open chat,打开对话,チャットを開く
+Buka chat,Open chat,打开对话,チャットを開く
+"buka foto, video, atau berkas","open photo, video or file",打开照片、视频或文件,写真、動画、ファイルを開く
+Buka media,Open media,打开媒体,メディアを開く
+buka media,open media,打开媒体,メディアを開く
+Buka WhatsApp di HP,Open WhatsApp on your phone,在手机上打开 WhatsApp,スマホで WhatsApp を開く
+bukan berkas,not a file,不是文件,ファイルではありません
+cari,search,搜索,検索
+cari dan buka chat,find and open a chat,查找并打开对话,チャットを探して開く
+cari di chat ini,search in this chat,在此对话中搜索,このチャット内を検索
+Cari di chat ini,Search in this chat,在此对话中搜索,このチャット内を検索
+Cari nama atau nomor,Search name or number,搜索名称或号码,名前か番号を検索
+cari siapa saja,find anyone,查找任何人,相手を探す
+Cari teks di semua chat,Search text in every chat,在所有对话中搜索文字,全チャットからテキストを検索
+"Cari, misalnya: kue","Search, for example: cake",搜索，例如：蛋糕,検索、例: ケーキ
+Catat lebih banyak ke wscake.log (bisa memuat nomor telepon),Log more to wscake.log (may contain phone numbers),在 wscake.log 中记录更多内容（可能包含电话号码）,wscake.log に詳しく記録（電話番号を含む場合あり）
+Catatan kaki,Footer,页脚,フッター
+Catatan pribadi,Notes to self,给自己的备注,自分用メモ
+CHAT,CHAT,对话,チャット
+chat baru,new chat,新对话,新規チャット
+Chat baru,New chat,新对话,新規チャット
+chat ke nomor baru,chat with a new number,与新号码对话,新しい番号とチャット
+Coba lagi {} detik lagi.,Try again in {} seconds.,请在 {} 秒后重试。,{} 秒後にもう一度お試しください。
+"Coba tampilannya dengan akun karangan, tanpa jaringan","Try the interface with a made-up account, without a network",用虚构账号试用界面，无需联网,架空のアカウントで画面を試す（通信なし）
+config.toml tidak bisa dibaca,config.toml can't be read,无法读取 config.toml,config.toml を読み込めません
+config.toml tidak bisa dibuka,config.toml can't be opened,无法打开 config.toml,config.toml を開けません
+Daftar akun tidak tersimpan: {},Account list wasn't saved: {},账号列表未保存：{},アカウント一覧を保存できませんでした: {}
+Daftar blokir tidak bisa dibaca,The block list can't be read,无法读取屏蔽列表,ブロック一覧を読み込めません
+Daftar chat,Chat list,对话列表,チャット一覧
+"Daftar chat dari arsip, tanpa menyambung","List chats from the archive, without connecting",从存档列出对话，不连接网络,履歴からチャットを一覧表示（接続なし）
+Daftar pilihan,Choice list,选项列表,選択リスト
+demo,demo,演示,デモ
+Des,Dec,12月,12月
+"Di luar Indonesia, awali dengan +kode negara.","Outside Indonesia, start with +country code.",印尼以外的号码请以 +国家代码 开头。,インドネシア以外は +国番号 から入力します。
+Di mana saja,Anywhere,任意位置,どこでも
+Dibaca oleh,Read by,已读成员,既読の人
+diblokir,blocked,已屏蔽,ブロック中
+diedit,edited,已编辑,編集済み
+Dikirim,Sent,发送于,送信
+Dipakai otomatis di chat pribadi baru. Chat lama tidak berubah.,Used automatically in new private chats. Existing chats don't change.,自动用于新的私人对话。现有对话不变。,新しい個別チャットに自動で使われます。既存のチャットは変わりません。
+diteruskan,forwarded,已转发,転送済み
+Diteruskan ke {},Forwarded to {},已转发给 {},{} に転送しました
+Dokumen,Document,文件,ドキュメント
+Draf tersimpan,Draft saved,草稿已保存,下書きあり
+eksperimental,experimental,实验性,実験的
+Ekspor chat,Export chat,导出对话,チャットを書き出す
+Ekspor gagal: {},Export failed: {},导出失败：{},書き出しに失敗しました: {}
+emoji,emoji,表情,絵文字
+Emoji,Emoji,表情,絵文字
+"Enter lanjut, lalu kirim di isian terakhir. Esc kembali.","Enter for next, and to send on the last one. Esc to go back.",Enter 下一项，最后一项时发送。Esc 返回。,Enter で次へ、最後の欄で送信。Esc で戻る。
+Enter pindah   N tambah   R ganti nama   D hapus,Enter switch   N add   R rename   D remove,Enter 切换   N 添加   R 重命名   D 删除,Enter 切替   N 追加   R 名前変更   D 削除
+Enter untuk hasil berikutnya,Enter for the next match,按 Enter 查看下一个,Enter で次の結果
+Feb,Feb,2月,2月
+folder,folder,文件夹,フォルダ
+FOLDER,FOLDER,文件夹,フォルダ
+Folder akun {} belum terhapus: {},Folder of account {} couldn't be deleted: {},账号 {} 的文件夹未能删除：{},アカウント {} のフォルダを削除できませんでした: {}
+Folder data: {},Data folder: {},数据文件夹：{},データフォルダ: {}
+"Folder untuk sesi, arsip, dan pengaturan","Folder for sessions, archive and settings",存放会话、存档和设置的文件夹,セッション、履歴、設定のフォルダ
+Foto,Photo,照片,写真
+Foto demo gagal dibuat: {},Couldn't create the demo photo: {},无法创建演示照片：{},デモ写真を作成できませんでした: {}
+Gagal membersihkan arsip: {},Couldn't clear the archive: {},无法清除存档：{},履歴を消去できませんでした: {}
+Gagal menautkan: {},Linking failed: {},关联失败：{},リンクに失敗しました: {}
+Gagal mengirim {},Couldn't send {},无法发送 {},{} を送信できませんでした
+Gagal menyimpan ke arsip: {},Couldn't save to the archive: {},无法写入存档：{},履歴に保存できませんでした: {}
+Gambar tidak bisa dibuka: {},Image can't be opened: {},无法打开图片：{},画像を開けません: {}
+ganti rasa kue,change flavour,换个口味,味を変える
+ganti tema,change theme,切换主题,テーマを変更
+Grup,Groups,群组,グループ
+grup,group,群组,グループ
+Grup tanpa nama,Unnamed group,未命名群组,名前のないグループ
+grup · Ctrl+P untuk info,group · Ctrl+P for info,群组 · 按 Ctrl+P 查看信息,グループ · Ctrl+P で情報
+grup · {} anggota,group · {} members,群组 · {} 位成员,グループ · {} 人
+Hanya di wscake. Kosongkan untuk nama profil.,Only in wscake. Empty uses the profile name.,仅在 wscake 中显示。留空则用资料名称。,wscake 内のみ。空ならプロフィール名。
+Hanya yang belum dibaca,Only unread ones,仅未读,未読のみ
+Hapus akun dan semua datanya,Delete account and all its data,删除账号及其全部数据,アカウントと全データを削除
+Hapus pesan ini untuk semua orang?,Delete this message for everyone?,为所有人删除这条消息？,このメッセージを全員から削除しますか？
+Hapus untuk semua,Delete for everyone,为所有人删除,全員から削除
+"Hapus {}? Perangkat ini dikeluarkan dari akunnya, lalu arsip chat dan media unduhannya di komputer ini dihapus.","Remove {}? This device is logged out of the account, then the chat archive and downloaded media on this computer are deleted.",删除 {}？此设备将退出该账号，随后会删除本机上的聊天存档和已下载的媒体。,{} を削除しますか？この端末をアカウントからログアウトし、このパソコンのチャット履歴とダウンロード済みメディアを削除します。
+Hari ini,Today,今天,今日
+HOME tidak ada,HOME is missing,缺少 HOME,HOME がありません
+HP tidak menjawab permintaan riwayat,The phone didn't answer the history request,手机没有响应历史记录请求,スマホが履歴の要求に応答しませんでした
+"id akun ""{}"" di accounts.toml tidak valid","account id ""{}"" in accounts.toml is invalid",accounts.toml 中的账号 id“{}”无效,accounts.toml のアカウント id「{}」は無効です
+Ikut tersimpan di perangkat tertaut lain.,Also saved on your other linked devices.,也会保存到其他已关联的设备。,他のリンク済みデバイスにも保存されます。
+info dan pengaturan kontak,contact info and settings,联系人信息与设置,連絡先の情報と設定
+Info grup,Group info,群组信息,グループ情報
+Info grup tidak bisa dibaca,Group info can't be read,无法读取群组信息,グループ情報を読み込めません
+Info kontak,Contact info,联系人信息,連絡先情報
+info kontak atau grup,contact or group info,联系人或群组信息,連絡先・グループ情報
+Info pesan,Message info,消息信息,メッセージ情報
+Ini sudah awal percakapan.,This is the start of the chat.,这里是对话的开头。,ここがチャットの先頭です。
+Isi asli pesan ini tidak tersimpan,The original of this message isn't stored,未保存此消息的原始内容,このメッセージの原本は保存されていません
+Isi pesan,Message text,消息内容,本文
+"Isi pesan; tanpa ini, teks dibaca dari masukan","The message; without it, text is read from standard input",消息内容；省略时从标准输入读取,メッセージ本文。省略すると標準入力から読む
+Isian,Arguments,参数,引数
+Jan,Jan,1月,1月
+"Judul: keterangan, pisahkan dengan |","Title: description, separate with |",标题: 说明，用 | 分隔,タイトル: 説明、| で区切ります
+Jul,Jul,7月,7月
+Jumat,Friday,星期五,金曜日
+Jumlah pesan,Number of messages,消息数量,メッセージ数
+Jun,Jun,6月,6月
+Kamis,Thursday,星期四,木曜日
+Kamu,You,你,あなた
+Kata atau kalimat yang dicari,Word or phrase to find,要查找的词或短语,探す単語や文
+keluar,quit,退出,終了
+Keluar dan hapus arsip,Log out and delete archive,退出并删除存档,ログアウトして履歴を削除
+Keluar dari akun,Log out,退出登录,ログアウト
+Keluar dari akun? Arsip chat di komputer ini ikut terhapus.,Log out? The chat archive on this computer is deleted too.,退出登录？本机上的聊天存档也会被删除。,ログアウトしますか？このパソコンのチャット履歴も削除されます。
+keluar dari wscake,quit wscake,退出 wscake,wscake を終了
+"Keluaran JSON, satu objek per baris","JSON output, one object per line",JSON 输出，每行一个对象,JSON 出力、1 行に 1 件
+Kemarin,Yesterday,昨天,昨日
+kembali,back,返回,戻る
+kembali ke QR,back to QR,返回二维码,QR に戻る
+Keterangan,Description,说明,説明
+Ketuk Tautkan perangkat,Tap Link a device,点按“关联设备”,「デバイスをリンク」をタップ
+kirim,send,发送,送信
+Kirim berkas,Send file,发送文件,ファイルを送信
+"kirim berkas, tulisanmu jadi keterangan","send a file, your text is the caption",发送文件，文字作为说明,ファイルを送信、文章は説明になる
+Kirim centang biru,Send read receipts,发送已读回执,既読通知を送る
+Kirim pesan,Send message,发消息,メッセージを送る
+Kirim pesan atau berkas; teksnya boleh datang dari pipa,Send a message or file; the text can come from a pipe,发送消息或文件；文字可来自管道,メッセージやファイルを送信。文章はパイプでも渡せる
+Kirim ulang,Send again,重新发送,再送信
+kirim ulang yang gagal,send failed message again,重新发送失败的消息,失敗したものを再送信
+Kode,Code,代码,コード
+kode baru,new code,新代码,新しいコード
+Kode berganti dalam {} detik,Code changes in {} seconds,{} 秒后更换二维码,{} 秒後にコード更新
+Kode nomor kedaluwarsa. Tekan R untuk meminta kode baru.,The phone-number code expired. Press R for a new one.,号码关联码已过期。按 R 获取新的。,電話番号用コードの期限が切れました。R で新しいコードを取得できます。
+Kode QR butuh {}×{} sel.,The QR code needs {}×{} cells.,二维码需要 {}×{} 格。,QR コードには {}×{} マス必要です。
+Kode tautan,Link code,关联码,リンク用コード
+Kode tautan gagal: {}.,The link code failed: {}.,关联码失败：{}。,リンク用コードに失敗しました: {}。
+koneksi berhenti ({}),the connection stopped ({}),连接已停止（{}）,接続が停止しました ({})
+Kontak,Contact,联系人,連絡先
+kontak,contact,联系人,連絡先
+Kontak dan blokir,Contacts and blocking,联系人与屏蔽,連絡先とブロック
+Kontak disimpan sebagai {},Contact saved as {},联系人已保存为 {},連絡先を {} として保存しました
+Kontak tidak tersimpan,Contact not saved,联系人未保存,連絡先を保存できませんでした
+Kontak ·{},Contact ·{},联系人 ·{},連絡先 ·{}
+"kontak: cari, simpan nama, blokir","contacts: search, save name, block",联系人：搜索、保存名称、屏蔽,連絡先: 検索、名前の保存、ブロック
+lampiran,attach,附件,添付
+Lampirkan berkas ini; teksnya jadi keterangan,Attach this file; the text becomes its caption,附上此文件；文字作为说明,このファイルを添付。文章は説明になる
+langsung ke akun itu,jump to that account,直接切换到该账号,そのアカウントへ移動
+LOCALAPPDATA tidak ada,LOCALAPPDATA is missing,缺少 LOCALAPPDATA,LOCALAPPDATA がありません
+Lokasi,Location,位置,位置情報
+Lokasi berkas,File location,文件位置,ファイルの場所
+lokasi data bukan UTF-8,the data location isn't UTF-8,数据位置不是 UTF-8,データの場所が UTF-8 ではありません
+Mar,Mar,3月,3月
+Masuk ke Perangkat tertaut,Go to Linked devices,进入“已关联的设备”,「リンク済みデバイス」へ
+mati,off,关闭,オフ
+Mei,May,5月,5月
+membaca sesi,reading the session,读取会话,セッションの読み込み
+membuat {},creating {},创建 {},{} の作成
+membuka akun {},opening account {},打开账号 {},アカウント {} を開く処理
+membuka sesi,opening the session,打开会话,セッションを開く処理
+Membuka {},Opening {},正在打开 {},{} を開いています
+Memeriksa nomor…,Checking the number…,正在检查号码…,番号を確認しています…
+memindahkan {},moving {},移动 {},{} の移動
+Meminta kode baru…,Asking for a new code…,正在获取新的关联码…,新しいコードを取得しています…
+Meminta kode tautan…,Asking for a link code…,正在获取关联码…,リンク用コードを取得しています…
+Meminta pesan lama dari HP…,Asking the phone for older messages…,正在向手机请求更早的消息…,スマホに古いメッセージを要求しています…
+Memuat anggota…,Loading members…,正在加载成员…,メンバーを読み込み中…
+Mengeluarkan perangkat ini…,Logging this device out…,正在退出此设备…,この端末をログアウトしています…
+"Mengerti, nyalakan","Got it, turn on",我明白，开启,理解して有効にする
+mengetik,typing,正在输入,入力中
+Mengunduh…,Downloading…,正在下载…,ダウンロード中…
+Mengunggah {}…,Uploading {}…,正在上传 {}…,{} をアップロード中…
+menu,menu,菜单,メニュー
+Menulis,Writing,输入,入力
+Menunggu pesan baru. Ctrl+C untuk berhenti.,Waiting for new messages. Ctrl+C to stop.,正在等待新消息。按 Ctrl+C 停止。,新着メッセージを待っています。Ctrl+C で終了します。
+menyambung,connecting,连接中,接続中
+Menyambung ulang…,Reconnecting…,正在重新连接…,再接続しています…
+menyambung ulang…,reconnecting…,正在重新连接…,再接続中…
+menyiapkan koneksi,preparing the connection,准备连接,接続の準備
+merekam suara,recording audio,正在录音,録音中
+Minggu,Sunday,星期日,日曜日
+minta kode QR baru,get a new QR code,获取新二维码,新しい QR コード
+Misalnya: Buka situs,For example: Open site,例如：打开网站,例: サイトを開く
+Misalnya: Kerja,For example: Work,例如：工作,例: 仕事
+Misalnya: Kumpul jam berapa?,For example: What time do we meet?,例如：几点集合？,例: 何時に集まる？
+Misalnya: Piknik,For example: Picnic,例如：野餐,例: ピクニック
+Mode demo tidak punya akun.,Demo mode has no account.,演示模式没有账号。,デモモードにはアカウントがありません。
+N,N,N,N
+NAMA,NAME,名称,名前
+Nama acara,Event name,活动名称,イベント名
+Nama akun,Account name,账号名称,アカウント名
+Nama atau nomor,Name or number,名称或号码,名前か番号
+"Nama chat, nomor telepon, atau ""me"" untuk catatan pribadi","Chat name, phone number, or ""me"" for notes to self","对话名称、电话号码，或用 ""me"" 表示给自己的备注","チャット名、電話番号、または自分用メモの ""me"""
+Nama kontak,Contact name,联系人名称,連絡先の名前
+Nomor,Number,号码,番号
+nomor baru,new number,新号码,新しい番号
+Nomor ini sudah tertaut di akun lain dalam daftar.,This number is already linked in another account on the list.,此号码已在列表中的另一个账号里关联。,この番号は一覧の別のアカウントで既にリンクされています。
+nomor telepon,phone number,电话号码,電話番号
+Nomor tidak bisa diperiksa,The number can't be checked,无法检查号码,番号を確認できません
+Nomor urut atau nama akun; bawaannya akun yang terakhir dibuka,Account number or name; defaults to the last one opened,账号序号或名称；默认为上次打开的账号,アカウントの番号か名前。既定は最後に開いたもの
+Nomor yang ingin kamu hubungi.,The number you want to reach.,你想联系的号码。,連絡したい相手の番号です。
+Nomornya belum lengkap. Contoh: 0812 3456 7890,The number is incomplete. Example: 0812 3456 7890,号码不完整。例如：0812 3456 7890,番号が足りません。例: 0812 3456 7890
+Notifikasi desktop,Desktop notifications,桌面通知,デスクトップ通知
+Nov,Nov,11月,11月
+nyala,on,开启,オン
+Nyalakan pesan bertombol…,Turn on button messages…,开启按钮消息…,ボタン付きメッセージを有効にする…
+Okt,Oct,10月,10月
+online,online,在线,オンライン
+Opsi,Options,选项,オプション
+pakai nomor telepon saja,use a phone number instead,改用电话号码,代わりに電話番号を使う
+Pakai nomor WhatsApp di HP-mu.,Use the WhatsApp number on your phone.,请使用你手机上的 WhatsApp 号码。,スマホの WhatsApp の番号を使います。
+"Pakai tema ini: stroberi, matcha, cokelat, bluberi, atau vanila","Use this theme: stroberi, matcha, cokelat, bluberi or vanila",使用此主题：stroberi、matcha、cokelat、bluberi 或 vanila,使うテーマ: stroberi、matcha、cokelat、bluberi、vanila
+Penautan tidak selesai di HP. Tekan P untuk meminta kode baru.,Linking wasn't finished on the phone. Press P for a new code.,手机上未完成关联。按 P 获取新代码。,スマホでのリンクが完了しませんでした。P で新しいコードを取得できます。
+pengaturan,settings,设置,設定
+Pengaturan,Settings,设置,設定
+Pengaturan tidak tersimpan: {},Settings weren't saved: {},设置未保存：{},設定を保存できませんでした: {}
+Perangkat ini sudah dikeluarkan dari akunmu.,This device was logged out of your account.,此设备已从你的账号退出。,この端末はアカウントからログアウトされました。
+Perangkat tertaut. Menyiapkan chat…,Device linked. Preparing your chats…,设备已关联。正在准备对话…,リンクしました。チャットを準備しています…
+"Perbarui WhatsApp di HP, lalu pindai lagi.","Update WhatsApp on your phone, then scan again.",请更新手机上的 WhatsApp，然后重新扫描。,スマホの WhatsApp を更新してから、もう一度読み取ってください。
+"Perbesar jendela, atau kecilkan hurufnya.","Enlarge the window, or use a smaller font.",请放大窗口，或缩小字体。,ウィンドウを広げるか、文字を小さくしてください。
+Perbesar terminal sedikit lagi,Please enlarge the terminal,请把终端窗口放大一点,ターミナルを少し広げてください
+Perintah,Commands,命令,コマンド
+Pertanyaan,Question,问题,質問
+Pesan,Message,消息,メッセージ
+pesan,message,消息,メッセージ
+Pesan baru,New messages,新消息,新着メッセージ
+Pesan belum terkirim,Message not sent,消息未发送,メッセージを送信できませんでした
+Pesan bertombol,Button message,按钮消息,ボタン付きメッセージ
+"Pesan bertombol resminya hanya untuk akun bisnis. Di sebagian HP tombolnya tidak muncul, dan WhatsApp bisa membatasi akun yang mengirimnya. Jangan dipakai untuk kirim massal.","Button messages are officially for business accounts only. On some phones the buttons don't show up, and WhatsApp may restrict accounts that send them. Don't use them for bulk sending.",按钮消息官方只开放给商业账号。在部分手机上按钮不会显示，WhatsApp 也可能限制发送它们的账号。请勿用于群发。,ボタン付きメッセージは公式にはビジネスアカウント専用です。一部のスマホではボタンが表示されず、送信したアカウントが制限されることもあります。一斉送信には使わないでください。
+Pesan ditolak server (kode {}).,The server rejected the message (code {}).,服务器拒绝了消息（代码 {}）。,サーバーがメッセージを拒否しました (コード {})。
+Pesan eksperimental,Experimental messages,实验性消息,実験的なメッセージ
+Pesan ini belum didukung. Buka di HP.,This message isn't supported yet. Open it on your phone.,暂不支持此消息。请在手机上查看。,このメッセージにはまだ対応していません。スマホで開いてください。
+Pesan ini telah dihapus,This message was deleted,此消息已删除,このメッセージは削除されました
+Pesan ini tidak berisi media,This message has no media,此消息没有媒体,このメッセージにメディアはありません
+Pesan khusus,Special messages,特殊消息,特別なメッセージ
+Pesan sementara,Disappearing messages,限时消息,消えるメッセージ
+Pesan sementara di chat baru,Disappearing in new chats,新对话的限时消息,新しいチャットの消えるメッセージ
+Pesan sementara: {},Disappearing messages: {},限时消息：{},消えるメッセージ: {}
+Pesan suara,Voice message,语音消息,ボイスメッセージ
+Pesan terpilih (↑ dari kotak ketik),Selected message (↑ from the text box),选中的消息（在输入框按 ↑）,選択中のメッセージ（入力欄から ↑）
+Pesan tidak bisa dihapus,Message can't be deleted,无法删除消息,メッセージを削除できません
+Pesan tidak bisa diubah,Message can't be edited,无法编辑消息,メッセージを編集できません
+Pesan tidak ditemukan,Message not found,找不到消息,メッセージが見つかりません
+Pesan tidak terbaca: {},Messages can't be read: {},无法读取消息：{},メッセージを読み込めません: {}
+Pesannya kosong.,The message is empty.,消息为空。,メッセージが空です。
+pilih,select,选择,選択
+pilih dan buka,select and open,选择并打开,選んで開く
+pilih pesan,pick message,选择消息,メッセージ選択
+Pilih Tautkan dengan nomor telepon,Choose Link with phone number,选择“改用电话号码关联”,「電話番号でリンク」を選ぶ
+Pilihan,Options,选项,選択肢
+pindah chat,switch chat,切换对话,チャット切替
+pindah panel,move between panels,切换面板,パネルを移動
+Pisahkan dengan |,Separate with |,用 | 分隔,| で区切ります
+Polling,Poll,投票,アンケート
+"polling, acara, pesan bertombol","poll, event, button messages",投票、活动、按钮消息,アンケート、イベント、ボタン付き
+"polling, tombol","poll, buttons",投票、按钮,投票・ボタン
+"QR baru, atau sambung ulang","new QR, or reconnect",新二维码，或重新连接,新しい QR、または再接続
+Rabu,Wednesday,星期三,水曜日
+reaksi,react,回应,リアクション
+Reaksi gagal,Reaction failed,回应失败,リアクションに失敗しました
+Sabtu,Saturday,星期六,土曜日
+salin,copy,复制,コピー
+Salin nomor,Copy number,复制号码,番号をコピー
+Salin teks,Copy text,复制文字,テキストをコピー
+salin teks,copy text,复制文字,テキストをコピー
+sedang {},{},{},{}
+Selasa,Tuesday,星期二,火曜日
+Sematan gagal disinkronkan,Pinning wasn't synced,置顶未能同步,固定を同期できませんでした
+sematkan,pin,置顶,固定
+"sematkan, senyap, arsipkan","pin, mute, archive",置顶、静音、归档,固定、ミュート、アーカイブ
+Semua,All,全部,すべて
+Semua sudah dibaca.,All caught up.,全部已读。,すべて既読です。
+semua tindakan,all actions,所有操作,すべての操作
+"semua, baru, grup, arsip","all, new, groups, archive",全部、未读、群组、归档,すべて、未読、グループ、アーカイブ
+Senin,Monday,星期一,月曜日
+senyap,mute,静音,ミュート
+Senyap gagal disinkronkan,Muting wasn't synced,静音未能同步,ミュートを同期できませんでした
+Sep,Sep,9月,9月
+sesi ini dibuka di tempat lain,this session was opened elsewhere,此会话已在别处打开,このセッションは別の場所で開かれました
+siapa yang sudah baca,who has read it,谁已读,既読の人
+Simpan nama,Save name,保存名称,名前を保存
+Simpan seluruh isi chat ke berkas,Save a whole chat to a file,将整个对话保存到文件,チャット全体をファイルに保存
+Status,Status,状态,状態
+Stiker,Sticker,贴图,スタンプ
+sudah dibaca,read,已读,既読
+sudah sampai,delivered,已送达,配信済み
+Sudah tersambung.,Already connected.,已经连接。,既に接続されています。
+T ubah timer   X ekspor chat,T change timer   X export chat,T 更改时限   X 导出对话,T 時間を変更   X 書き出し
+Tambah akun,Add account,添加账号,アカウントを追加
+Tampilkan bantuan ini,Show this help,显示此帮助,このヘルプを表示
+"Tampilkan folder data dan akun yang tertaut, lalu selesai","Show the data folder and linked accounts, then exit",显示数据文件夹和已关联账号，然后退出,データフォルダとリンク済みアカウントを表示して終了
+Tampilkan pesan baru terus-menerus sampai dihentikan,Show new messages continuously until stopped,持续显示新消息，直到停止,止めるまで新着メッセージを表示し続ける
+Tampilkan saat aku mengetik,Show when I'm typing,显示我正在输入,入力中であることを表示
+Tampilkan versi,Show the version,显示版本,バージョンを表示
+Tanpa nama,No name,无名称,名前なし
+Tautkan dengan nomor,Link with phone number,用电话号码关联,電話番号でリンク
+Tautkan dengan WhatsApp,Link with WhatsApp,关联 WhatsApp,WhatsApp とリンク
+"tebal, miring, coret","bold, italic, strikethrough",粗体、斜体、删除线,太字、斜体、取り消し線
+TEKS,TEXT,文字,テキスト
+Teks disalin,Text copied,文字已复制,テキストをコピーしました
+Teksnya terlalu panjang. Kirim sebagai berkas dengan --file.,The text is too long. Send it as a file with --file.,文字过长。请用 --file 作为文件发送。,テキストが長すぎます。--file でファイルとして送ってください。
+Tema,Theme,主题,テーマ
+"tema ""{}"" tidak ada. Pilihan: {}","there is no theme ""{}"". Choices: {}",没有主题“{}”。可选：{},テーマ「{}」はありません。選択肢: {}
+Tempat,Place,地点,場所
+terakhir dilihat {} {},last seen {} {},最后上线 {} {},最終接続 {} {}
+terbaru,latest,最新,最新
+Terkirim ke {},Sent to {},已发送给 {},{} に送信しました
+Terminal ini {}×{}.,This terminal is {}×{}.,当前终端为 {}×{}。,このターミナルは {}×{} です。
+terputus,offline,已断开,切断
+Terputus: {},Offline: {},已断开：{},切断: {}
+tersambung,connected,已连接,接続済み
+Tersimpan di {},Saved to {},已保存到 {},{} に保存しました
+tertaut sebagai +{},linked as +{},已关联为 +{},+{} としてリンク済み
+Teruskan,Forward,转发,転送
+teruskan,forward,转发,転送
+Teruskan ke,Forward to,转发给,転送先
+Tidak ada yang cocok.,Nothing matches.,没有匹配的结果。,一致するものがありません。
+Tidak ketemu di chat ini.,Not found in this chat.,在此对话中未找到。,このチャットには見つかりません。
+Timer tidak bisa diubah,The timer couldn't be changed,无法更改时限,時間を変更できませんでした
+Tombol,Buttons,按钮,ボタン
+Tombol balasan cepat,Quick reply buttons,快捷回复按钮,クイック返信ボタン
+Tombol salin kode,Copy code button,复制代码按钮,コードコピーボタン
+Tombol tautan,Link button,链接按钮,リンクボタン
+Tombol telepon,Call button,通话按钮,電話ボタン
+TUJUAN,TO,收件人,宛先
+"Tulis ke berkas ini, bukan ke layar",Write to this file instead of the screen,写入此文件而非屏幕,画面ではなくこのファイルに書く
+Tulis pesan,Type a message,输入消息,メッセージを入力
+"Tulis pesannya, atau alirkan lewat pipa.","Write a message, or pipe one in.",请写下消息，或通过管道传入。,メッセージを書くか、パイプで渡してください。
+Tulisan tombol,Button text,按钮文字,ボタンの文字
+Tunggu {} detik sebelum minta kode lagi.,Wait {} seconds before asking for another code.,请等待 {} 秒后再获取验证码。,次のコードは {} 秒後に取得できます。
+Ubah,Edit,编辑,編集
+"ubah, hapus untuk semua","edit, delete for everyone",编辑、为所有人删除,編集、全員から削除
+"ukurannya {}, batasnya {}","it is {}, the limit is {}",大小为 {}，上限为 {},サイズは {}、上限は {} です
+Unduhan gagal,Download failed,下载失败,ダウンロードに失敗しました
+Versi ini ditolak WhatsApp. Perbarui wscake.,WhatsApp rejected this version. Update wscake.,WhatsApp 拒绝了此版本。请更新 wscake。,このバージョンは WhatsApp に拒否されました。wscake を更新してください。
+Video,Video,视频,動画
+Waktu acara sudah lewat.,The event time has passed.,活动时间已过。,イベントの時刻が過ぎています。
+Waktu ditulis seperti {},Write the time like {},时间格式如 {},時刻は {} の形式で書いてください
+Waktu mulai,Start time,开始时间,開始時刻
+"WhatsApp di terminal, manis seperti kue.","WhatsApp in your terminal, sweet as cake.",终端里的 WhatsApp，像蛋糕一样甜。,ターミナルの WhatsApp、ケーキのように甘く。
+"WhatsApp menolak permintaan kode. Biasanya karena terlalu sering meminta. Tunggu beberapa menit, atau pindai kode QR.","WhatsApp refused the code request, usually because of too many requests. Wait a few minutes, or scan the QR code.",WhatsApp 拒绝了关联码请求，通常是因为请求过于频繁。请等几分钟，或扫描二维码。,WhatsApp がコードの要求を拒否しました。多くは要求のしすぎが原因です。数分待つか、QR コードを読み取ってください。
+WhatsApp tidak menjawab. Periksa sambungan internet.,WhatsApp isn't answering. Check your internet connection.,WhatsApp 没有响应。请检查网络连接。,WhatsApp が応答しません。インターネット接続を確認してください。
+"WhatsApp, dari terminal.","WhatsApp, from your terminal.",终端里的 WhatsApp。,ターミナルで WhatsApp。
+wscake perlu dijalankan langsung di terminal,wscake must be run directly in a terminal,wscake 需要直接在终端中运行,wscake はターミナルで直接実行してください
+"wscake sedang terbuka tapi tidak menerima titipan. Tutup dulu, lalu coba lagi.","wscake is open but isn't taking jobs. Close it, then try again.",wscake 已打开但不接受任务。请先关闭它再重试。,wscake は起動中ですが依頼を受け付けません。閉じてからもう一度お試しください。
+wscake sudah berjalan dengan data di {},wscake is already running with the data in {},wscake 已在使用 {} 中的数据运行,wscake は {} のデータで既に起動しています
+Yakin?,Are you sure?,确定吗？,よろしいですか？
+Yang dibaca penerima,What the recipient reads,对方看到的内容,相手に表示される文章
+Yang disalin penerima,What the recipient copies,对方复制的内容,相手がコピーする内容
+{0} {1},{1} {0},{1}{0}日,{1}{0}日
+{0} {1} {2},"{1} {0}, {2}",{2}年{1}{0}日,{2}年{1}{0}日
+{} anggota,{} members,{} 位成员,{} 人のメンバー
+{} baru · {},{} new · {},{} 条未读 · {},未読 {} 件 · {}
+{} belum diisi.,{} is empty.,{}尚未填写。,{}が未入力です。
+{} chat di arsip,{} chats in the archive,存档中有 {} 个对话,履歴に {} 件のチャット
+{} diblokir,{} is blocked,已屏蔽 {},{} をブロックしました
+{} hari,{} days,{} 天,{}日
+{} harus {} sampai {} buah.,{} must have {} to {} entries.,{}必须为 {} 到 {} 个。,{}は {}〜{} 個にしてください。
+{} harus {} sampai {}.,{} must be {} to {}.,{}必须在 {} 到 {} 之间。,{}は {}〜{} にしてください。
+{} jam,{} hours,{} 小时,{}時間
+{} Menyiapkan kode…,{} Preparing the code…,{} 正在准备二维码…,{} コードを準備中…
+{} riwayat {}%,{} history {}%,{} 历史记录 {}%,{} 履歴 {}%
+{} sedang kamu blokir.,You have blocked {}.,你已屏蔽 {}。,{} はブロック中です。
+{} sedang {},{} is {},{}{},{}が{}
+↺ Samakan dengan bawaan akun,↺ Match the account default,↺ 与账号默认设置一致,↺ アカウントの既定に合わせる

@@ -1,236 +1,325 @@
-use anyhow::Result;
-use qrcode::QrCode;
-use std::sync::Arc;
-use wacore_binary::node::NodeContent;
-use waproto::whatsapp::device_props;
-use whatsapp_rust::bot::{Bot, MessageContext};
-use whatsapp_rust::pair_code::PairCodeOptions;
-use whatsapp_rust::proto_helpers::MessageExt;
-use whatsapp_rust::store::SqliteStore;
-use whatsapp_rust::types::events::Event;
-use whatsapp_rust_tokio_transport::TokioWebSocketTransportFactory;
-use whatsapp_rust_ureq_http_client::UreqHttpClient;
+//! wscake: WhatsApp di terminal.
 
-use std::fs;
-use std::io::{self, Write};
-use std::path::Path;
+#[macro_use]
+mod lang;
 
+mod accounts;
+mod app;
+mod cli;
 mod config;
-mod controller;
-mod handler;
-mod util;
+mod demo;
+mod emoji;
+mod extract;
+mod input;
+mod lab;
+mod model;
+mod store;
+#[cfg(test)]
+mod tests;
+mod ui;
+mod wa;
 
-fn input(prompt: &str) -> String {
-    print!("{}", prompt);
-    io::stdout().flush().unwrap();
+use accounts::{Hub, Saved, folder};
+use anyhow::{Context, Result, bail};
+use config::Config;
+use crossterm::clipboard::CopyToClipboard;
+use crossterm::event::{
+    DisableBracketedPaste, DisableFocusChange, DisableMouseCapture, EnableBracketedPaste,
+    EnableFocusChange, EnableMouseCapture, EventStream, KeyboardEnhancementFlags,
+    PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
+};
+use crossterm::execute;
+use futures::StreamExt;
+use std::io::{IsTerminal, Write, stdout};
+use std::path::Path;
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+use store::Store;
+use tokio::sync::mpsc::UnboundedReceiver;
 
-    let mut buffer = String::new();
-    io::stdin().read_line(&mut buffer).unwrap();
-    buffer.trim().to_string()
-}
+/// Catatan ke berkas, karena layarnya dipakai untuk tampilan.
+struct FileLog(Mutex<std::fs::File>);
 
-fn main() -> Result<()> {
-    let runtime = tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .thread_stack_size(8 * 1024 * 1024)
-        .build()?;
-    runtime.block_on(async_main())
-}
-
-async fn async_main() -> Result<()> {
-    println!("=================================");
-    println!(" Xigma-MD 2026 - Next generation");
-    println!(" WhatsApp Bot - Rust Edition");
-    println!("=================================\n");
-
-    let method_login = config::get_config().method_login.to_lowercase();
-
-    let folder_sesi = "session";
-    let phone_path = "session/phone.txt";
-    if !Path::new(folder_sesi).exists() {
-        fs::create_dir(folder_sesi)?;
+impl log::Log for FileLog {
+    fn enabled(&self, _: &log::Metadata) -> bool {
+        true
     }
+    fn log(&self, r: &log::Record) {
+        if let Ok(mut f) = self.0.lock() {
+            let now = chrono::Local::now().format("%H:%M:%S%.3f");
+            let _ = writeln!(f, "{now} {:<5} {}: {}", r.level(), r.target(), r.args());
+        }
+    }
+    fn flush(&self) {}
+}
 
-    let backend = Arc::new(SqliteStore::new("session/bot.db").await?);
+fn start_log(dir: &Path, verbose: bool) -> Result<()> {
+    let path = dir.join("wscake.log");
+    // Catatan lama dipertahankan supaya galat kemarin masih bisa ditelusuri.
+    if path.metadata().is_ok_and(|m| m.len() > 1024 * 1024) {
+        std::fs::rename(&path, dir.join("wscake.old.log"))?;
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&path)?;
+    let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
+    writeln!(
+        file,
+        "--- wscake {} dibuka {now}",
+        env!("CARGO_PKG_VERSION")
+    )?;
+    config::private(&path);
+    let level = if verbose {
+        log::LevelFilter::Debug
+    } else {
+        log::LevelFilter::Warn
+    };
+    if log::set_boxed_logger(Box::new(FileLog(Mutex::new(file)))).is_ok() {
+        log::set_max_level(level);
+    }
+    Ok(())
+}
 
-    let mut builder = Bot::builder()
-        .with_backend(backend)
-        .with_os_info(
-            Some("Ubuntu".to_string()),
-            Some(device_props::AppVersion {
-                primary: Some(2),
-                secondary: Some(3000),
-                tertiary: Some(1015901307),
-                ..Default::default()
-            }),
+/// Dibaca langsung dari berkas sesi, tanpa menyambung ke WhatsApp.
+fn status(dir: &Path) -> Result<()> {
+    println!("{}", tr!("Folder data: {}", dir.display()));
+    let saved = Saved::load(dir)?;
+    if saved.account.is_empty() {
+        // Folder baru, atau masih memakai tata letak satu akun.
+        return account_status(tr!("Akun"), dir);
+    }
+    for a in &saved.account {
+        let mark = if a.id == saved.active { "*" } else { " " };
+        let name = if a.label.is_empty() {
+            String::new()
+        } else {
+            format!(" ({})", a.label)
+        };
+        account_status(
+            &format!("{mark} {}{name}", tr!("Akun {}", a.id)),
+            &folder(dir, &a.id),
+        )?;
+    }
+    Ok(())
+}
+
+fn account_status(name: &str, dir: &Path) -> Result<()> {
+    let session = dir.join("session.db");
+    if !session.exists() {
+        println!("{name}: {}", tr!("belum ada sesi"));
+        return Ok(());
+    }
+    use rusqlite::{Connection, OpenFlags, OptionalExtension};
+    let db = Connection::open_with_flags(&session, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    let pn: Option<String> = db
+        .query_row(
+            "SELECT pn FROM device WHERE pn IS NOT NULL AND pn<>'' LIMIT 1",
+            [],
+            |r| r.get(0),
         )
-        .with_transport_factory(TokioWebSocketTransportFactory::new())
-        .with_http_client(UreqHttpClient::new());
+        .optional()
+        .context(tr!("membaca sesi"))?;
+    let state = match pn {
+        Some(pn) => tr!("tertaut sebagai +{}", model::user_part(&pn)),
+        None => tr!("belum tertaut").into(),
+    };
+    let chats = dir.join("chats.db");
+    let n = if chats.exists() {
+        Store::open(&chats)?.chats()?.len()
+    } else {
+        0
+    };
+    println!("{name}: {state}, {}", tr!("{} chat di arsip", n));
+    Ok(())
+}
 
-    match method_login.as_str() {
-        "pairing" => {
-            let phone_number = if Path::new(phone_path).exists() {
-                println!("Nomor ditemukan di file sesi...");
-                fs::read_to_string(phone_path)?.trim().to_string()
-            } else {
-                let nowa = input("Masukan nomer WhatsApp (628xxxx): ");
-                fs::write(phone_path, &nowa)?;
-                nowa
-            };
+fn restore() {
+    // Terpisah, karena di Windows yang pertama selalu gagal dan menghentikan sisanya.
+    let _ = execute!(stdout(), PopKeyboardEnhancementFlags);
+    let _ = execute!(
+        stdout(),
+        DisableFocusChange,
+        DisableBracketedPaste,
+        DisableMouseCapture
+    );
+    ratatui::restore();
+}
 
-            builder = builder.with_pair_code(PairCodeOptions {
-                phone_number,
-                ..Default::default()
-            });
-
-            println!("Login menggunakan Pair Code...");
+#[tokio::main]
+async fn main() -> Result<()> {
+    let args = cli::parse()?;
+    if args.status {
+        return status(&args.data_dir.map_or_else(config::data_dir, Ok)?);
+    }
+    if let Some(task) = args.task {
+        let dir = args.data_dir.map_or_else(config::data_dir, Ok)?;
+        if dir.exists() {
+            start_log(&dir, args.verbose)?;
         }
-
-        "qrcode" => {
-            println!("Login menggunakan QR Code...");
-        }
-
-        _ => {
-            println!("Method login tidak dikenali, fallback ke QR Code...");
-        }
+        return cli::run(task, &dir, args.account.as_deref()).await;
+    }
+    if !stdout().is_terminal() || !std::io::stdin().is_terminal() {
+        bail!(tr!("wscake perlu dijalankan langsung di terminal"));
+    }
+    if let Some(t) = &args.theme
+        && !ui::theme::THEMES.iter().any(|x| x.id == t)
+    {
+        let all: Vec<_> = ui::theme::THEMES.iter().map(|t| t.id).collect();
+        bail!(tr!("tema \"{}\" tidak ada. Pilihan: {}", t, all.join(", ")));
     }
 
-    let login_method = method_login.clone();
+    // Kunci ini dipegang sampai program selesai.
+    let mut _lock = None;
+    let (dir, mut cfg) = if args.demo {
+        (None, Config::default())
+    } else {
+        let dir = args.data_dir.map_or_else(config::data_dir, Ok)?;
+        std::fs::create_dir_all(&dir).with_context(|| tr!("membuat {}", dir.display()))?;
+        config::private(&dir);
+        _lock = cli::lock(&dir)?;
+        if _lock.is_none() {
+            bail!(tr!(
+                "wscake sudah berjalan dengan data di {}",
+                dir.display()
+            ));
+        }
+        start_log(&dir, args.verbose)?;
+        let cfg = Config::load(&dir)?;
+        (Some(dir), cfg)
+    };
+    if let Some(t) = args.theme {
+        cfg.theme = t;
+    }
+    if let Some(l) = args.lang {
+        cfg.language = l;
+    }
+    let jobs = match &dir {
+        Some(d) => cli::listen(d)
+            .map_err(|e| log::warn!("soket titipan: {e}"))
+            .ok(),
+        None => None,
+    };
+    let sock = dir.as_ref().map(|d| d.join("wscake.sock"));
+    let (mut hub, mut events) = Hub::open(dir, cfg)?;
+    if let Some(a) = &args.account {
+        hub.choose(a)?;
+    }
 
-    let mut bot = builder
-        .on_event(move |event, client| {
-            let login_method = login_method.clone();
+    let mut terminal = ratatui::init();
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        restore();
+        hook(info);
+    }));
+    // Tanya terminal apakah bisa menampilkan gambar asli (Kitty, iTerm2, Sixel).
+    if let Ok(p) = ratatui_image::picker::Picker::from_query_stdio() {
+        hub.app().picker = p;
+    }
+    let _ = execute!(
+        stdout(),
+        EnableMouseCapture,
+        EnableBracketedPaste,
+        EnableFocusChange,
+        PushKeyboardEnhancementFlags(KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES)
+    );
 
-            async move {
-                match event {
-                    Event::PairingQrCode { code, timeout } => {
-                        if login_method != "qrcode" {
-                            return;
-                        }
+    let result = run(&mut terminal, &mut hub, &mut events, jobs).await;
+    restore();
+    if let Some(s) = sock {
+        let _ = std::fs::remove_file(s);
+    }
+    if result.is_ok() {
+        hub.close().await;
+    }
+    result
+}
 
-                        match QrCode::new(code.as_bytes()) {
-                            Ok(qr) => {
-                                let qr_string = qr
-                                    .render::<char>()
-                                    .quiet_zone(true)
-                                    .module_dimensions(2, 1)
-                                    .dark_color('#')
-                                    .light_color(' ')
-                                    .build();
-
-                                println!("\nScan QR berikut:\n");
-                                println!("{qr_string}");
-                                println!("QR berlaku {} detik\n", timeout.as_secs());
-                            }
-                            Err(e) => {
-                                eprintln!("Gagal generate QR: {}", e);
-                            }
-                        }
-                    }
-
-                    Event::PairingCode { code, timeout } => {
-                        if login_method != "pairing" {
-                            return;
-                        }
-
-                        println!("\n=================================");
-                        println!("PAIR CODE ({} detik)", timeout.as_secs());
-                        println!("Masukan kode ini di:");
-                        println!("WhatsApp > Linked Devices > Link with phone number\n");
-                        println!(">>> {} <<<", code);
-                        println!("=================================\n");
-                    }
-
-                    Event::PairSuccess(success) => {
-                        println!("✅ Berhasil login sebagai: {}", success.id);
-                    }
-
-                    Event::Connected(_) => {
-                        println!("🌐 Connected to WhatsApp servers");
-                    }
-
-                    Event::Message(msg, info) => {
-                        let ctx = MessageContext {
-                            message: msg,
-                            info,
-                            client,
-                        };
-                        //println!("{:#?}", ctx.message);
-
-                        if let Some(text) = ctx
-                            .message
-                            .text_content()
-                            .or_else(|| ctx.message.get_caption())
-                        {
-                            if let Err(e) = handler::dispatch(&ctx, text).await {
-                                eprintln!("Handler error: {:?}", e);
-                            }
-                        }
-                    }
-
-                    Event::Disconnected(reason) => {
-                        println!("❌ Disconnected: {:?}", reason);
-                    }
-
-                    Event::LoggedOut(logged_out) => {
-                        println!("🚪 Logged out: {:?}", logged_out.reason);
-                    }
-
-                    Event::ClientOutdated(info) => {
-                        println!("⚠️ Client outdated!\n{:?}", info);
-                    }
-
-                    Event::Notification(node) => {
-                        let from = node.attrs.get("from").map(|s| s.as_str()).unwrap_or("");
-                        let n_type = node.attrs.get("type").map(|s| s.as_str()).unwrap_or("");
-
-                        if from == "status@broadcast" || n_type == "status" {
-                            return;
-                        }
-
-                        let action_tag = if node.tag == "notification" {
-                            node.content
-                                .as_ref()
-                                .and_then(|content| match content {
-                                    NodeContent::Nodes(nodes) => {
-                                        nodes.first().map(|n| n.tag.as_str())
-                                    }
-                                    _ => None,
-                                })
-                                .unwrap_or(node.tag.as_str())
-                        } else {
-                            node.tag.as_str()
-                        };
-
-                        match action_tag {
-                            "add" => println!("👥 User ditambahkan ke group"),
-                            "remove" => println!("👥 User dihapus dari group"),
-                            "promote" => println!("⭐ User jadi admin"),
-                            "demote" => println!("⬇️ User bukan admin lagi"),
-                            "announcement" => println!("📢 Group jadi announcement"),
-                            "not_announcement" => println!("📢 Announcement dimatikan"),
-                            "locked" => println!("🔒 Group dikunci"),
-                            _ => println!("📱 Notifikasi lain: {}", action_tag),
-                        }
-                    }
-
-                    _ => {}
+async fn run(
+    terminal: &mut ratatui::DefaultTerminal,
+    hub: &mut Hub,
+    events: &mut UnboundedReceiver<(String, wa::Ev)>,
+    mut jobs: Option<UnboundedReceiver<(cli::Job, cli::Reply)>>,
+) -> Result<()> {
+    let mut keys = EventStream::new();
+    let mut reloaded = Instant::now();
+    while !hub.app().quit {
+        hub.requests();
+        // Saat riwayat masuk deras, baca ulang arsip paling sering sepuluh kali sedetik.
+        if hub.dirty() && reloaded.elapsed() >= Duration::from_millis(100) {
+            hub.reload();
+            reloaded = Instant::now();
+        }
+        hub.refresh();
+        terminal.draw(|f| ui::draw(f, hub.app()))?;
+        if let Some(text) = hub.app().clipboard.take() {
+            let _ = execute!(stdout(), CopyToClipboard::to_clipboard_from(text));
+        }
+        for (title, body) in hub.notices() {
+            notify(&title, &body);
+        }
+        let wait = if hub.dirty() || hub.app().animating() {
+            100
+        } else {
+            1000
+        };
+        tokio::select! {
+            e = keys.next() => match e {
+                Some(e) => hub.input(e?),
+                None => break,
+            },
+            Some((id, e)) = events.recv() => {
+                hub.event(&id, e);
+                while let Ok((id, e)) = events.try_recv() {
+                    hub.event(&id, e);
                 }
             }
-        })
-        .build()
-        .await?;
-
-    match bot.run().await {
-        Ok(handle) => {
-            println!("🚀 Bot berjalan...");
-            handle.await?;
+            Some((job, reply)) = async {
+                match &mut jobs {
+                    Some(j) => j.recv().await,
+                    None => std::future::pending().await,
+                }
+            } => hub.remote(job, reply),
+            () = tokio::time::sleep(Duration::from_millis(wait)) => {}
         }
-        Err(e) => {
-            eprintln!("❌ Gagal menjalankan bot: {}", e);
-            return Err(e.into());
-        }
+        hub.tick();
     }
-
     Ok(())
+}
+
+/// Bel terminal plus notifikasi sistem kalau tersedia.
+fn notify(title: &str, body: &str) {
+    use std::process::{Command, Stdio};
+    let _ = stdout().write_all(b"\x07").and_then(|()| stdout().flush());
+    let mut c = if cfg!(target_os = "macos") {
+        let mut c = Command::new("osascript");
+        // Isi pesan dikirim sebagai argumen, bukan bagian dari skrip.
+        c.args([
+            "-e",
+            "on run a",
+            "-e",
+            "display notification (item 2 of a) with title (item 1 of a)",
+        ]);
+        c.args(["-e", "end run", "--", title, body]);
+        c
+    } else if cfg!(target_os = "linux") {
+        let mut c = Command::new("notify-send");
+        // notify-send membaca markup, jadi tanda kurung sudut dilepas.
+        let body = body.replace('&', "&amp;").replace('<', "&lt;");
+        c.args(["--app-name=wscake", "--", title, &body]);
+        c
+    } else if cfg!(target_os = "android") {
+        // Ada di Termux kalau paket termux-api terpasang.
+        let mut c = Command::new("termux-notification");
+        c.args(["--title", title, "--content", body]);
+        c
+    } else {
+        return;
+    };
+    c.stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    if let Ok(mut child) = c.spawn() {
+        std::thread::spawn(move || child.wait());
+    }
 }

@@ -1,0 +1,150 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # Simbol debug macOS dikumpulkan jadi satu wscake.dSYM.
+  CARGO_PROFILE_DEV_SPLIT_DEBUGINFO: ${{ startsWith(github.ref, 'refs/tags/') && 'packed' || 'off' }}
+  AWS_LC_SYS_PREBUILT_NASM: "1"
+
+jobs:
+  build:
+    name: ${{ matrix.target }} (${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - x86_64-unknown-linux-gnu
+          - aarch64-unknown-linux-gnu
+          - x86_64-pc-windows-msvc
+          - aarch64-apple-darwin
+          - x86_64-apple-darwin
+          - aarch64-linux-android
+        profile: [debug, release]
+        include:
+          # Ubuntu 22.04 supaya binarinya jalan di glibc 2.35 ke atas.
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04, native: true }
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04-arm, native: true }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, native: true }
+          - { target: aarch64-apple-darwin, os: macos-latest, native: true }
+          - { target: x86_64-apple-darwin, os: macos-latest, native: false }
+          - { target: aarch64-linux-android, os: ubuntu-latest, native: false }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+          rustup default stable
+          rustc --version
+      - name: Siapkan NDK Android
+        if: matrix.target == 'aarch64-linux-android'
+        run: |
+          ndk="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          {
+            echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME"
+            echo "CC_aarch64_linux_android=$ndk/aarch64-linux-android24-clang"
+            echo "CXX_aarch64_linux_android=$ndk/aarch64-linux-android24-clang++"
+            echo "AR_aarch64_linux_android=$ndk/llvm-ar"
+            echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$ndk/aarch64-linux-android24-clang"
+          } >> "$GITHUB_ENV"
+      - name: Uji
+        if: matrix.native && matrix.profile == 'debug'
+        run: cargo test --locked --target ${{ matrix.target }}
+      - name: Bangun
+        run: cargo build --locked --target ${{ matrix.target }} ${{ matrix.profile == 'release' && '--release' || '' }}
+      - name: Coba jalankan
+        if: matrix.native
+        run: |
+          bin=target/${{ matrix.target }}/${{ matrix.profile }}/wscake
+          "$bin" --version
+          "$bin" --lang en --help
+          "$bin" --data-dir "$RUNNER_TEMP/wscake" --status
+      - name: Kemas
+        run: |
+          tag=${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'dev' }}
+          name=wscake-$tag-${{ matrix.target }}${{ matrix.profile == 'debug' && '-debug' || '' }}
+          out=target/${{ matrix.target }}/${{ matrix.profile }}
+          mkdir -p "dist/$name"
+          cp README.md "dist/$name/"
+          for f in wscake wscake.exe wscake.pdb wscake.dSYM; do
+            if [ -e "$out/$f" ]; then cp -RL "$out/$f" "dist/$name/"; fi
+          done
+          ls -la "dist/$name"
+          cd dist
+          if [ "$RUNNER_OS" = Windows ]; then
+            7z a -bso0 "$name.zip" "$name"
+          else
+            tar czf "$name.tar.gz" "$name"
+          fi
+          rm -r "$name"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}-${{ matrix.profile }}
+          path: dist/*
+          compression-level: 0
+          if-no-files-found: error
+
+  termux:
+    name: coba di Termux (${{ matrix.profile }})
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        profile: [debug, release]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aarch64-linux-android-${{ matrix.profile }}
+      - name: Jalankan, lalu minta QR dari server WhatsApp
+        run: |
+          mkdir t && tar xzf ./*.tar.gz --strip-components=1 -C t
+          chmod -R a+rX t && chmod 755 t/wscake
+          run="docker run --rm --privileged -v $PWD/t:/t termux/termux-docker:aarch64"
+          $run /t/wscake --version
+          $run /t/wscake --lang en --status
+          script -qec "stty cols 130 rows 50; timeout 60 docker run --rm -t --privileged -e TERM=xterm-256color -v $PWD/t:/t termux/termux-docker:aarch64 timeout 25 /t/wscake --lang en" layar.txt > /dev/null || true
+          sed 's/\x1b\[[0-9;?]*[a-zA-Z]/ /g' layar.txt | tr -s ' ' '\n' | sort | uniq -c | sort -rn | head -40
+          grep -aq 'changes' layar.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, termux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Terbitkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)" = "${GITHUB_REF_NAME#v}"
+          cd dist
+          test "$(ls | wc -l)" -eq 12
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "wscake $GITHUB_REF_NAME" --notes-file ../docs/rilis/$GITHUB_REF_NAME.md *

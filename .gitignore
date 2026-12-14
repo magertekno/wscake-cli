@@ -1,8 +1,12 @@
 /target
-qr.png
+# Data pribadi: sesi, arsip, dan catatan jangan pernah ikut ter-commit
 *.db
 *.db-shm
 *.db-wal
-test.rs
-/message_debugs
+*.log
+*.lock
+!Cargo.lock
 /session
+/media
+qr.png
+.env
